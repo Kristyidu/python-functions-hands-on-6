@@ -24,3 +24,41 @@ The  function should
 
 Returns a list of employees working on that day.
 """
+
+shifts = {
+    "Alice": ["Monday", "Wednesday"],
+    "Bob": ["Tuesday", "Thursday"],
+    "Charlie": ["Monday", "Friday"]
+}
+
+def add_shift(employee, day):
+    if employee in shifts:
+        if day not in shifts[employee]:
+            shifts[employee].append(day)
+       
+    else:
+        shifts[employee] = [day] 
+    
+    return shifts 
+
+def get_schedule(day):
+    employees = []
+    for emp, days in shifts.items():
+        if day in days:
+            employees.append(emp)
+    return employees
+
+print("Initial Monday schedule:", get_schedule("Monday")) 
+
+add_shift("Bob", "Tuesday")  
+print("After re-adding Tuesday for Bob:", get_schedule("Tuesday")) 
+
+add_shift("Bob", "Friday")
+print("Bob added to Friday")
+
+print("Now working Friday:", get_schedule("Friday")) 
+
+add_shift("Diana", "Wednesday")
+print("New employee Diana added to Wednesday")
+
+print("Wednesday schedule:", get_schedule("Wednesday")) 

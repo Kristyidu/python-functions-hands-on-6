@@ -18,3 +18,17 @@ print(calculate_grade(60))   # D
 print(calculate_grade(70))   # C
 print(calculate_grade(89))   # B
 """
+def calculate_grade(score):
+        if score >= 90 and score <=100:
+                return "Grade: A"
+        elif score >= 80 and score <=89:
+                return"B"
+        elif score >= 70 and score <= 79:
+                return "C"
+        elif score >= 60 and score <= 69:
+                return "D"
+        elif score < 60 and score >=0 :
+                return"F"
+        else:
+                return "invalid score"
+print(calculate_grade(50))
